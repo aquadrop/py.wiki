@@ -20,7 +20,7 @@ chatbot powered by memory network
 * user_slot: 地点,名字,性别
 * product_slot_list: deny_list, keep_list
 
-## memory network trial plan
+# memory network trial plan
 ### label
 * category: 空调,手机,水果
 * brand: 格力,美的,苹果,三星,华为
@@ -43,6 +43,35 @@ chatbot powered by memory network
 
 ### slot_hierarchy
 仍然是树结构
+
+## code_hierarchy
+* main.py
+* graph
+* -- belief_tracker.py
+* -- node.py
+* -- graph.py
+* nn
+* -- memory_net.py
+* kernel
+* -- qa_kernel.py
+* -- interactive.py
+
+### code_hierarchy node.py
+* value
+* required_fields/required_slots
+* slot_values_mapper(map slot to values)
+* child_value_list(dictionary) 
+* - siblings(value): List<Node>
+* - sibling_names(value):
+* - parent(value): Node
+* - list_children_names(max_num, required_only) // show required only children and sample those to the max_num
+
+### code_hierarchy graph.py
+* value=ROOT
+* node_header(link node value to nodes)
+* - node_connected_slots(value)
+
+
 
 # TASK
 Task 1: Issuing API calls 
