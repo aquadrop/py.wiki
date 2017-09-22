@@ -69,7 +69,28 @@ chatbot powered by memory network
 * node_header(link node value to nodes)
 * - node_connected_slots(value)
 
+### belief_tracker.py search_tree_travel
+1. start from "ROOT" node
+2. give priority to searching direct child node. if it is, move pointer to it. if not, check if posterity. if neither, discard
+3. if multiple indirect nodes found, NEXT ROUND, ask parent of these posterity. if parents of these posterity collapse, keep asking!
+(see figure) finally determine node.
+4. CURRENT_ROUND OR NEXT_ROND, go to 2. plus, if the node is not posterity of current node, move
+5. ask all slots util filled. ISSUE api_call
 
+ISSUNE api_call condition: node has more than one required fields, or all children are leaves
+
+# 语料标注规范
+## 问题到答案流程图
+![alt text](mm.jpg "记忆力")
+## 一个标注典型
+| question | labels | api_issue | render_template | render_product |
+|:-----------|------------:|:------------:|:------------:|:------------:|
+| 你好       |         |   api_greeting_search      | 你好 | 
+| 我要买空调     |      空调 |    api_request_price | 你要什么价位 |    
+| 3000       |        2500-3500 |    api_request_brand | 你要什么品牌     
+| 你有什么品牌         |           |      api_list_brand | 我们有美的,格力    
+| 美的       |    美的    |    api_request_power |     你家有多大
+| 20平米    |     1.5 |   api_call_price:2500-3000,brand:美的,power:1.5 | 为您推荐<product>,目前有<discount> | 为您推荐美的变频空调,目前有满一千减200优惠
 
 # TASK
 Task 1: Issuing API calls 
